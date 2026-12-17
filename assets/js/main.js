@@ -110,7 +110,14 @@
     window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   var revealItems = Array.prototype.slice.call(doc.querySelectorAll("[data-reveal]"));
-  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+  function revealAll() {
+    revealItems.forEach(function (item) {
+      item.classList.add("is-visible");
+    });
+  }
+
+  if ("IntersectionObserver" in window && !prefersReducedMotion && revealItems.length) {
+    doc.documentElement.classList.add("reveal-ready");
     revealItems.forEach(function (item, index) {
       if (item.classList.contains("product-card") || item.classList.contains("match-card") || item.classList.contains("benefit")) {
         item.style.transitionDelay = (index % 3) * 70 + "ms";
@@ -126,16 +133,17 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
     );
 
     revealItems.forEach(function (item) {
       revealObserver.observe(item);
     });
+
+    // Safety net: content must never stay hidden if an observer callback is missed.
+    window.setTimeout(revealAll, 2500);
   } else {
-    revealItems.forEach(function (item) {
-      item.classList.add("is-visible");
-    });
+    revealAll();
   }
 
   var mobileCta = doc.getElementById("mobile-cta");
