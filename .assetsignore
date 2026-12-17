@@ -1,0 +1,11 @@
+.git
+.gitignore
+.assetsignore
+.DS_Store
+__pycache__/
+.github
+build.py
+scripts/
+vercel.json
+assets/css/
+.wrangler

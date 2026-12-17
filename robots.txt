@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wedding-planner-planner.craftplanner.workers.dev/sitemap.xml

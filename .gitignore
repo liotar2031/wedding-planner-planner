@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+node_modules/
+.env
+
+# Local build tooling & generator sources (not part of the deployed site)
+build.py
+scripts/
+vercel.json
+assets/css/
